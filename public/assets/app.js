@@ -239,7 +239,7 @@ function route() {
     if (active) $(id).setAttribute('aria-current', 'page');
     else $(id).removeAttribute('aria-current');
   }
-  document.title = 'Pintas — ' + (show ? 'Analitik tautan' : 'Pemendek URL');
+  document.title = 'Pintas - ' + (show ? 'Analitik tautan' : 'Pemendek URL');
   $('report').replaceChildren();
   $('lookup-message').textContent = '';
   if (show && code && codePattern.test(code)) loadReport(code);
