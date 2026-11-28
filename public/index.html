@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f9f6">
+  <meta name="description" content="Ringkas URL, bagikan tautan pendek, dan lihat analitik klik dengan Pintas.">
+  <title>Pintas — Pemendek URL</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5.5 7-1 1a3.9 3.9 0 0 1-5.5-5.5l4-4a3.9 3.9 0 0 1 5.5 0m1 8a3.9 3.9 0 0 0 5.5 0l4-4a3.9 3.9 0 0 0-5.5-5.5l-1 1" transform="translate(0 1)"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V4m5 12V8"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4m10-8 4 4-4 4m-4-12-2 16"/></symbol>
+    <symbol id="history-icon" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 1 5M3 5.5v5.8h5.7M12 7v5l3.2 2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="m13.5 2-9 12h6l-1 8 10-13h-7z"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7 3v5m10-5v5M4 11h16"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="#buat" aria-label="Pintas, beranda"><img src="/assets/mark.svg" alt="">pintas<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <a id="nav-create" class="nav active" aria-current="page" href="#buat"><svg><use href="#link"/></svg>Pemendek</a>
+      <a id="nav-analytics" class="nav" href="#analitik"><svg><use href="#chart"/></svg>Analitik</a>
+    </nav>
+    <button class="docs" id="open-docs"><svg><use href="#code"/></svg><span>Panduan </span>API</button>
+  </div></header>
+  <main class="shell">
+    <section id="create-view" aria-label="Pemendek URL">
+      <div class="hero">
+        <div class="hero-copy"><h1>Tautan panjang,<br><em>jadi ringkas.</em></h1>
+          <p>Buat URL pendek, bagikan, dan pantau kliknya.</p></div>
+        <div class="art" aria-hidden="true"><i class="reg r1"></i><i class="reg r2"></i><i class="reg r3"></i><i class="reg r4"></i><img src="/assets/links.webp" alt=""></div>
+      </div>
+      <div class="workspace">
+        <section class="card form-card"><div class="card-heading"><span class="tile purple"><svg><use href="#link"/></svg></span><h2>Buat tautan</h2></div>
+          <form id="shorten">
+            <label for="destination">URL tujuan</label>
+            <div class="input-wrap"><svg><use href="#link"/></svg><input type="url" id="destination" required maxlength="8192" placeholder="https://contoh.com/tautan-panjang" autocomplete="url"></div>
+            <label for="expiry">Masa berlaku</label>
+            <div class="select-wrap"><svg><use href="#calendar"/></svg><select id="expiry"><option value="">Tanpa kedaluwarsa</option><option value="1">1 hari</option><option value="7">7 hari</option><option value="30">30 hari</option></select><svg class="chev"><use href="#chevron"/></svg></div>
+            <button class="primary" type="submit"><svg><use href="#bolt"/></svg><span>Pendekkan URL</span></button>
+            <p class="message" id="create-message" role="status"></p>
+          </form>
+          <div id="created" class="created" hidden></div>
+        </section>
+        <section class="card history-card"><div class="card-heading"><span class="tile green"><svg><use href="#history-icon"/></svg></span><h2>Tautan terbaru</h2><span class="count" id="history-count">0</span></div>
+          <div id="history"></div>
+        </section>
+      </div>
+    </section>
+    <section id="analytics-view" aria-label="Analitik tautan" hidden>
+      <div class="report-title"><h1>Analitik <em>tautan.</em></h1><p>Lihat aktivitas klik dari tautan pendekmu.</p></div>
+      <form id="lookup" class="card lookup"><div><label for="lookup-code">Kode atau URL pendek</label><input id="lookup-code" placeholder="Misalnya aB9x2K" required></div><button class="primary" type="submit"><svg><use href="#chart"/></svg>Lihat analitik</button></form>
+      <p class="message" id="lookup-message" role="status"></p><div id="report"></div>
+    </section>
+    <noscript>Aktifkan JavaScript untuk membuat tautan dan membuka analitik.</noscript>
+  </main>
+  <footer class="shell foot"><span class="foot-brand"><img src="/assets/mark.svg" alt="">pintas.</span><span>Pemendek URL &amp; analitik</span></footer>
+  <dialog id="api-dialog"><div class="dialog-heading"><h2>Panduan API</h2><button class="icon-button" id="close-docs" aria-label="Tutup"><svg><use href="#close"/></svg></button></div>
+    <h3>Buat tautan</h3><code>POST /api/shorten</code><p>Kirim JSON dengan URL tujuan. Batasnya 10 permintaan per IP setiap menit.</p><pre>{"url": "https://contoh.com/artikel"}</pre>
+    <h3>Buka tautan</h3><code>GET /{short_code}</code><p>Mengalihkan pengunjung ke URL tujuan dengan status 302.</p>
+    <h3>Lihat analitik</h3><code>GET /api/analytics/{short_code}</code><p>Tambahkan <b>?days=7</b> atau <b>?days=30</b> untuk memilih periode grafik harian.</p>
+  </dialog>
+</body>
+</html>
